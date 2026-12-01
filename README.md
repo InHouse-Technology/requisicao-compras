@@ -1,6 +1,6 @@
 # Requisição de compras
 
-App `inhouse/requisicao-compras`, versão **1.0.1**, para instalar na nuvem da sua empresa pelo catálogo In House Apps. Licença [MIT](LICENSE).
+App `inhouse/requisicao-compras`, versão **1.0.2**, para instalar na nuvem da sua empresa pelo catálogo In House Apps. Licença [MIT](LICENSE).
 
 Registre uma descrição, quantidade, valor estimado total em reais e justificativa. A interface organiza os pedidos em pendentes, aprovados e recusados, com solicitante, data, responsável pela decisão e comentário opcional. Todos com acesso ao app veem as requisições; o filtro “Só as minhas” também mostra pedidos que você pode decidir. A consulta limita-se aos 500 pedidos mais recentes, com até 30 cartões por coluna de decisões.
 
@@ -48,7 +48,7 @@ As rotas `/api/requests`, `/api/me` e `/me` exigem a identidade da empresa. `GET
 
 ## Atualizações e migrações
 
-Versões são tags `vX.Y.Z` na [origem pública](https://github.com/In-House-Technology/requisicao-compras). A nuvem oferece atualizações; elas dependem de aceitação. O processo integra a nova origem preservando as alterações locais e o `ihapp-config.yaml` da empresa. Mudanças de permissões são apresentadas para revisão; o histórico de cada versão está em `ihapp-catalog.yaml`.
+Versões são tags `vX.Y.Z` na [origem pública](https://github.com/InHouse-Technology/requisicao-compras). A nuvem oferece atualizações; elas dependem de aceitação. O processo integra a nova origem preservando as alterações locais e o `ihapp-config.yaml` da empresa. Mudanças de permissões são apresentadas para revisão; o histórico de cada versão está em `ihapp-catalog.yaml`.
 
 Faça backup antes de atualizar. `node migrate.js` aplica os arquivos `migrations/NNN_name.sql` em ordem, cada um na própria transação, sob uma trava para evitar execuções concorrentes. A revisão só é registrada após sucesso; uma nova execução pula as já aplicadas e recusa arquivos históricos alterados ou removidos. Novas alterações de esquema exigem novos arquivos; nunca edite uma migração aplicada. O servidor também executa esse runner antes de abrir a porta HTTP. Uma falha interrompe a inicialização.
 
@@ -69,4 +69,4 @@ npm test
 
 Os valores `LOCAL_AUTH_MOCK_*` do exemplo servem apenas para desenvolvimento. Remova-os da configuração de produção. Não versione `.env`. Opcionalmente, `docker compose up --build` publica a porta local 8080; na nuvem, o overlay remove essa publicação. O Dockerfile inclui a configuração da empresa na imagem quando ela existir no repositório instalado.
 
-A CI executa `npm ci`, `npm test` e o validador oficial em modo app; em tags verifica também versão e commit. A action `In-House-Technology/ihapp-tools@c2113f6a1f5cb33c40eba8213a1e272227452650` precisa estar publicada na plataforma para essa etapa funcionar. O fluxo `.gitea/workflows/deploy.yml` é o fluxo genérico usado pela empresa após instalar o app.
+A CI executa `npm ci`, `npm test` e o validador oficial em modo app; em tags verifica também versão e commit. A action `InHouse-Technology/ihapp-tools@c2113f6a1f5cb33c40eba8213a1e272227452650` precisa estar publicada na plataforma para essa etapa funcionar. O fluxo `.gitea/workflows/deploy.yml` é o fluxo genérico usado pela empresa após instalar o app.
