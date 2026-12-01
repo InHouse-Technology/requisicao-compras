@@ -10,9 +10,9 @@ categories:
   - aprovacoes
 license: MIT
 origin:
-  repository: https://github.com/In-House-Technology/requisicao-compras.git
+  repository: https://github.com/InHouse-Technology/requisicao-compras.git
   tag_prefix: v
-version: 1.0.1
+version: 1.0.2
 requires:
   spec_version: 1
   starter: node-minimal
@@ -61,6 +61,20 @@ config:
       type: email
     default: []
 releases:
+  - version: 1.0.2
+    date: '2026-12-01'
+    summary: A origem pública passa para a organização InHouse-Technology no GitHub.
+    changes:
+      - type: changed
+        text: origin.repository aponta para https://github.com/InHouse-Technology/requisicao-compras.git; o endereço antigo redireciona.
+    breaking: false
+    migrations: []
+    config:
+      added: []
+      removed: []
+      renamed: []
+    permissions_changed: false
+    upgrade_notes: Atualização compatível, sem mudança de código, permissões, migrações ou configuração.
   - version: 1.0.1
     date: '2026-11-09'
     summary: Correções de identidade e identificação do commit na verificação de saúde.
